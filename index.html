@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>ArtHall</title>
+<meta name="claude:search" content="An app for artists called ArtHall. The artist adds a photo of a work, the title, description, type and a suggested price are filled in, and anything can be changed by hand. Customers walk through the works in a 3D exhibition hall where every piece hangs at its true relative size, then ask about one. English and Persian, neutral stone colours, day and night themes. Also known as an online art gallery, portfolio or art shop builder.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple.png">
+<link rel="icon" href="icons/192.png">
+<meta name="theme-color" content="#efeeeb">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@500&family=Vazirmatn:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="vendor/bits.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <a id="logo" href="#studio">ArtHall</a>
+  <nav id="nav"></nav>
+  <button id="mode" class="sq"></button>
+  <button id="lang"></button>
+</header>
+<div id="status" role="status"></div>
+<main id="view"><p class="wait">…</p></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden><span></span><button></button></div>
+<input id="file" type="file" accept="image/*" multiple hidden>
+<datalist id="dl-series"></datalist>
+<script src="app.js"></script>
+</body>
+</html>
