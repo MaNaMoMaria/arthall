@@ -18,7 +18,7 @@ Optional AI: the artist's own Anthropic API key, kept in that browser only. Phot
 
 ## Files
 - `data/gallery.json` and `data/img/`: the published works. The app writes these when you press Publish.
-- `app.js` (studio, storage, publishing), `room.js` (3D hall), `style.css`, `sw.js` (offline use)
+- `app.js` (studio, storage, publishing), `space.js` (the open 3D space), `style.css`, `sw.js` (offline use)
 - `art/`: generated sample paintings
 - `vendor/`: three.js (MIT) and two React Bits components, CircularGallery and LightRays (MIT + Commons Clause: usable inside a product, not to be sold on their own). `claude.js` is the Anthropic SDK (Apache 2.0) with a small wrapper. Licences are in the folder.
 
