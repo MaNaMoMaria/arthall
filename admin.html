@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><title>مدیریت ArtHall</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="vendor/fonts/fonts.css"><link rel="stylesheet" href="style.css">
+<style>main{padding-block:36px 80px;display:grid;gap:26px}h1{font-size:34px}form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}form label{flex:1 1 200px;color:var(--soft);font-size:15px}form input{color:var(--ink);font-size:16px}
+article{border-top:1px solid var(--line);padding-block:18px;display:grid;gap:10px}article b{font-size:19px}article p{color:var(--soft)}code{direction:ltr;unicode-bidi:isolate;font-size:17px;color:var(--ink)}</style></head>
+<body><main class="pad">
+<h1>هنرمندهای ArtHall</h1>
+<form id="in"><label>رمز مدیریت<input id="pw" type="password" dir="ltr" autocomplete="current-password"></label><button class="go">ورود</button></form>
+<form id="new" hidden><label>نام هنرمند<input id="name" maxlength="80" required></label><label>اعتبار (ماه)<input id="months" type="number" min="1" max="120" value="12" dir="ltr"></label><button class="go">ساختن کد</button></form>
+<p id="msg" role="status"></p><div id="list"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),el=(t,x,f)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(f)e.onclick=f;return e},site=location.href.replace(/admin\.html.*$/,''),fa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),day=d=>new Date(d+'T12:00').toLocaleDateString('fa-IR',{dateStyle:'long'});let pw='';
+const why={wrong:'رمز درست نیست.',wait:'چند بار اشتباه وارد شد. ده دقیقه صبر کنید.',off:'فایل api/config.php هنوز ساخته نشده یا رمز آن کمتر از ۱۲ حرف است.',folder:'پوشهٔ ذخیره ساخته نشد. مسیر data را در api/config.php تنظیم کنید.'};
+async function go(a,b){$('#msg').textContent='';let d;try{const r=await fetch('api/index.php?a='+a,{method:'POST',headers:{'X-Admin':encodeURIComponent(pw)},body:JSON.stringify(b||{})});d=await r.json();if(!r.ok)throw d}catch(e){$('#msg').textContent=why[e?.error]||'انجام نشد. اتصال را بررسی کنید و دوباره امتحان کنید.';return}
+  $('#in').hidden=true;$('#new').hidden=false;$('#msg').textContent=fa(`${d.list.length} هنرمند، ${d.free_gb} گیگابایت جای خالی روی هاست`);
+  $('#list').replaceChildren(...d.list.map(c=>{const a=el('article'),p=el('p'),k=el('code',c.code),r=el('div');r.className='row';p.append('کد: ',k);
+    r.append(el('button','کپی پیام برای هنرمند',async e=>{await navigator.clipboard.writeText(`سلام ${c.name}\nگالری شما آماده است.\n۱. این صفحه را باز کنید: ${site}\n۲. فایل گالری را که برایتان فرستاده‌ایم با «باز کردن فایل گالری» باز کنید.\n۳. در بخش «اشتراک» این کد را وارد کنید تا بتوانید گالری را به دیگران نشان بدهید: ${c.code}\nاین کد را به کسی ندهید.`);e.target.textContent='کپی شد'}),el('button','یک سال تمدید',()=>go('admin_set',{code:c.code,months:12})),el('button',c.on?'خاموش کردن':'روشن کردن',()=>go('admin_set',{code:c.code,on:!c.on})));
+    if(c.open&&c.alive){const l=el('a','دیدن گالری');l.className='btn';l.href=site+'#v/'+c.id;l.target='_blank';l.rel='noopener';r.append(l)}
+    a.append(el('b',c.name),p,el('p',fa(`${c.alive?(c.open?'باز، '+c.works+' اثر':'هنوز به کسی نشان داده نمی‌شود'):'خاموش یا تمام شده'}، ${c.mb} مگابایت، تا `)+day(c.until)),r);return a}))}
+$('#in').onsubmit=e=>{e.preventDefault();pw=$('#pw').value;go('admin')};$('#new').onsubmit=e=>{e.preventDefault();const n=$('#name').value.trim();$('#name').value='';go('admin_new',{name:n,months:+$('#months').value||12})};
+</script></body></html>
